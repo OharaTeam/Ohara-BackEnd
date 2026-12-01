@@ -13,7 +13,10 @@ export class MembrosCronService {
         `${process.env.BOT_URL}/sincronizar-dados`,
         {
           method: 'POST',
-          headers: { 'Content-type': 'application/json' },
+          headers: {
+            'Content-type': 'application/json',
+            'x-api-key': process.env.BOT_KEY ?? '',
+          },
         },
       );
 
